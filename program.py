@@ -6,18 +6,34 @@ TOTAL_RESOURCES = 30       # Total resources in the system
 MAX_PROC_RESOURCES = 13    # Highest amount of resources any process could need
 ITERATIONS = 30            # How long to run the program
 
-# 
+# function that checks if will work in aposibble order
 def can_anyone_continue(held_resources,list_of_proc):
+    
+    # find out how many resources each proces needs
+    proc_left = []
+    temp_held_resources = held_resources
 
-    for i in range(len(list_of_proc)):
-        proc_needs = list_of_proc[i].get_max_resources - list_of_proc[i].get_held_resources
-        if (proc_needs + held_resources) < TOTAL_RESOURCES:
-            return True
-        
+    for proc in list_of_proc:
+        need = proc. get_max_resources - proc.get_held_resources
+        proc_left.append((proc, need))
+    
+    # note to self: lambda means tiny function whos result im handing to key
+    orderd_proc = sorted(proc_left, key=lambda item: item[1])
 
+    for proc in orderd_proc:
+        curr_request = proc.resource_request(proc[1])
 
+        if curr_request == 0:
+            continue
 
-
+        if curr_request < 0:
+            temp_held_resources += curr_request
+        else:
+            throteical_curr = temp_held_resources + curr_request
+            if throteical_curr > TOTAL_RESOURCES:
+                return f"failed on process {proc[0]}\n asked for {curr_request}, rejected"
+            else:
+                temp_held_resources += curr_request
 
 
 def main():
