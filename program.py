@@ -50,8 +50,22 @@ def main():
                                  fail that request
                         else: 
                             let it pass
-                            
+
             """
+
+            if curr_request < 0:
+                total_held_resources += curr_request
+                print("process sucsesful")
+            else:
+                throteical_curr = total_held_resources + curr_request
+                if throteical_curr > TOTAL_RESOURCES:
+                    print("process failed")
+                else:
+                    print("proces passed")
+
+
+        
+
 
             # At the end of each iteration, give a summary of the current status:
             print("\n***** STATUS *****")
