@@ -6,11 +6,16 @@ TOTAL_RESOURCES = 30       # Total resources in the system
 MAX_PROC_RESOURCES = 13    # Highest amount of resources any process could need
 ITERATIONS = 30            # How long to run the program
 
+# 
 def can_anyone_continue(held_resources,list_of_proc):
-    continue = False
+
     for i in range(len(list_of_proc)):
         proc_needs = list_of_proc[i].get_max_resources - list_of_proc[i].get_held_resources
-        if proc_needs+
+        if (proc_needs + held_resources) < TOTAL_RESOURCES:
+            return True
+        
+
+
 
 
 
@@ -58,7 +63,16 @@ def main():
                                  fail that request
                         else: 
                             check if will other proceses will pas with it 
-                                make function wich will check if even one will pass
+                                make function wich will check if  will pass
+                
+                how will i know if it will work for each proces besides for this on?
+                    create function
+                        function takes my list of proceses
+
+                            we then go over each proces finding out how much they still need storing them in a library
+                            then we loop over the liabrary ordering the amounts from least to grates 
+
+                            we then check the whole proces on  them orderd.....
 
             """
         
