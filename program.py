@@ -6,14 +6,17 @@ TOTAL_RESOURCES = 30       # Total resources in the system
 MAX_PROC_RESOURCES = 13    # Highest amount of resources any process could need
 ITERATIONS = 30            # How long to run the program
 
-# function that checks if will work in aposibble order
-def can_anyone_continue(held_resources,list_of_proc):
+# function that checks if will work in a posibble order i sort instead of going over each posibelty because does the same thing
+def can_anyone_continue(give_proc, request, held_resources,list_of_proc):
     
     # find out how many resources each proces needs
     proc_left = []
     temp_held_resources = held_resources
 
     for proc in list_of_proc:
+        if give_proc == proc:
+            need = proc.get_max_resources() - (proc.get_held_resources()+request)
+            proc_left.append((proc, need))
         need = proc.get_max_resources() - proc.get_held_resources()
         proc_left.append((proc, need))
     
@@ -22,15 +25,14 @@ def can_anyone_continue(held_resources,list_of_proc):
 
     for proc in orderd_proc:
 
-        # ? here do i know need to add the proces.... or can i just skip somtghing that has no request
         if proc[1] == 0:
-            continue
+            temp_held_resources -= proc[0].held_resources
         else:
             throteical_curr = temp_held_resources + proc[1]
             if throteical_curr > TOTAL_RESOURCES:
-                return (False, f"failed on process {proc[0]}\n asked for {curr_request}, rejected")
+                return (False, f"failed on process {proc[0]}\n asked for {proc[1]}, rejected")
             else:
-                temp_held_resources -= proc.get_max_resources()
+                temp_held_resources -= proc[0].held_resources
 
     return((True,))
 
@@ -99,10 +101,8 @@ def main():
                 if throteical_curr > TOTAL_RESOURCES:
                     print(f"process {j} requested {curr_request}, denied")
                 else:
-                    allowed = can_anyone_continue(total_held_resources,processes)
+                    allowed = can_anyone_continue(processes[j], processes[j], total_held_resources, processes)
                     if allowed[0]:
-                        processes[j].add_resources(curr_request)
-                        total_held_resources += curr_request
                         print(f"proces {j} requested {curr_request}, granted")
                     else:
                         print(f"{allowed[1]}")
