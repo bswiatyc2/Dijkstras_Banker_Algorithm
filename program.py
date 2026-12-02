@@ -14,14 +14,14 @@ def can_anyone_continue(held_resources,list_of_proc):
     temp_held_resources = held_resources
 
     for proc in list_of_proc:
-        need = proc. get_max_resources - proc.get_held_resources
+        need = proc.get_max_resources() - proc.get_held_resources()
         proc_left.append((proc, need))
     
     # note to self: lambda means tiny function whos result im handing to key
     orderd_proc = sorted(proc_left, key=lambda item: item[1])
 
     for proc in orderd_proc:
-        curr_request = proc.resource_request(proc[1])
+        curr_request = proc[0].resource_request(proc[1])
 
         if curr_request == 0:
             continue
@@ -31,9 +31,11 @@ def can_anyone_continue(held_resources,list_of_proc):
         else:
             throteical_curr = temp_held_resources + curr_request
             if throteical_curr > TOTAL_RESOURCES:
-                return f"failed on process {proc[0]}\n asked for {curr_request}, rejected"
+                return (False, f"failed on process {proc[0]}\n asked for {curr_request}, rejected")
             else:
                 temp_held_resources += curr_request
+
+    return((True,))
 
 
 def main():
@@ -100,9 +102,18 @@ def main():
                 if throteical_curr > TOTAL_RESOURCES:
                     print(f"process {j} requested {curr_request}, denied")
                 else:
-                    processes[j].add_resources(curr_request)
-                    total_held_resources += curr_request
-                    print(f"proces {j} requested {curr_request}, granted")
+                    allowed = can_anyone_continue(total_held_resources,processes)
+                    if allowed[0]:
+                        processes[j].add_resources(curr_request)
+                        total_held_resources += curr_request
+                        print(f"proces {j} requested {curr_request}, granted")
+                    else:
+                        print(f"{allowed[1]}")
+
+
+
+                    
+                    
 
 
         
