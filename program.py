@@ -6,6 +6,14 @@ TOTAL_RESOURCES = 30       # Total resources in the system
 MAX_PROC_RESOURCES = 13    # Highest amount of resources any process could need
 ITERATIONS = 30            # How long to run the program
 
+def can_anyone_continue(held_resources,list_of_proc):
+    continue = False
+    for i in range(len(list_of_proc)):
+        proc_needs = list_of_proc[i].get_max_resources - list_of_proc[i].get_held_resources
+        if proc_needs+
+
+
+
 
 def main():
     # The list of processes:
@@ -49,7 +57,8 @@ def main():
                             check if that number + total_held_resources > TOTAL_RESOURCES:
                                  fail that request
                         else: 
-                            let it pass
+                            check if will other proceses will pas with it 
+                                make function wich will check if even one will pass
 
             """
         
@@ -66,6 +75,9 @@ def main():
                     print(f"proces {j} requested {curr_request}, granted")
 
 
+        
+            
+    
         
 
 
