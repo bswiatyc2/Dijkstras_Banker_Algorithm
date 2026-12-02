@@ -13,7 +13,7 @@ def main():
     for i in range(NUM_PROCS):
         processes.append(Proc(MAX_PROC_RESOURCES - random.randint(0, 2)))  # small range for its max
 
-    total_held_resources = 0  # NOTE: you are responsible for keeping this updated
+    total_held_resources = 0  # NOTE: you are responsible for keeping this updated 
                                # as you grant requests / processes finish below
 
     # Run the simulation:
@@ -21,6 +21,9 @@ def main():
         # loop through the processes and for each one get its request
         for j in range(len(processes)):
             # Get the request
+            #    resource_request - can return how much it is freing up
+            #                     - a random number of resources up to the max, or the available number
+            #                     - if not running will return 0
             curr_request = processes[j].resource_request(TOTAL_RESOURCES - total_held_resources)
 
             # just ignore processes that don't ask for resources
@@ -34,6 +37,21 @@ def main():
             # Remember to also keep total_held_resources updated as you grant requests
             # and as processes finish and relinquish resources.
             # ***** KEEP THIS COMMENT IN YOUR FINAL SUBMISSION *****
+
+            """
+            what i will build:
+                look at a proces one proces at a time 
+                    check:
+                    if number returned from curr_request < 0:
+                        then subtract from total_held_resources
+                    else:
+                        if number > 0:
+                            check if that number + total_held_resources > TOTAL_RESOURCES:
+                                 fail that request
+                        else: 
+                            let it pass
+                            
+            """
 
             # At the end of each iteration, give a summary of the current status:
             print("\n***** STATUS *****")
