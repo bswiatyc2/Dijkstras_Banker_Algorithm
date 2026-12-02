@@ -21,19 +21,16 @@ def can_anyone_continue(held_resources,list_of_proc):
     orderd_proc = sorted(proc_left, key=lambda item: item[1])
 
     for proc in orderd_proc:
-        curr_request = proc[0].resource_request(proc[1])
 
-        if curr_request == 0:
+        # ? here do i know need to add the proces.... or can i just skip somtghing that has no request
+        if proc[1] == 0:
             continue
-
-        if curr_request < 0:
-            temp_held_resources += curr_request
         else:
-            throteical_curr = temp_held_resources + curr_request
+            throteical_curr = temp_held_resources + proc[1]
             if throteical_curr > TOTAL_RESOURCES:
                 return (False, f"failed on process {proc[0]}\n asked for {curr_request}, rejected")
             else:
-                temp_held_resources += curr_request
+                temp_held_resources -= proc.get_max_resources()
 
     return((True,))
 
@@ -111,15 +108,7 @@ def main():
                         print(f"{allowed[1]}")
 
 
-
-                    
-                    
-
-
-        
-            
     
-        
 
 
             # At the end of each iteration, give a summary of the current status:
