@@ -52,16 +52,18 @@ def main():
                             let it pass
 
             """
-
+        
             if curr_request < 0:
                 total_held_resources += curr_request
                 print("process sucsesful")
             else:
                 throteical_curr = total_held_resources + curr_request
                 if throteical_curr > TOTAL_RESOURCES:
-                    print("process failed")
+                    print(f"process {j} requested {curr_request}, denied")
                 else:
-                    print("proces passed")
+                    processes[j].add_resources(curr_request)
+                    total_held_resources += curr_request
+                    print(f"proces {j} requested {curr_request}, granted")
 
 
         
