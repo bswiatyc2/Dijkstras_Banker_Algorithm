@@ -17,8 +17,9 @@ def can_anyone_continue(give_proc, request, held_resources,list_of_proc):
         if give_proc == proc:
             need = proc.get_max_resources() - (proc.get_held_resources()+request)
             proc_left.append((proc, need))
-        need = proc.get_max_resources() - proc.get_held_resources()
-        proc_left.append((proc, need))
+        else:
+            need = proc.get_max_resources() - proc.get_held_resources()
+            proc_left.append((proc, need))
     
     # note to self: lambda means tiny function whos result im handing to key
     orderd_proc = sorted(proc_left, key=lambda item: item[1])
@@ -101,7 +102,7 @@ def main():
                 if throteical_curr > TOTAL_RESOURCES:
                     print(f"process {j} requested {curr_request}, denied")
                 else:
-                    allowed = can_anyone_continue(processes[j], processes[j], total_held_resources, processes)
+                    allowed = can_anyone_continue(processes[j], curr_request, total_held_resources, processes)
                     if allowed[0]:
                         print(f"proces {j} requested {curr_request}, granted")
                     else:
