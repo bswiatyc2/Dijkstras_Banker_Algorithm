@@ -107,8 +107,10 @@ def main():
                     allowed = can_anyone_continue(processes[j], curr_request, total_held_resources, processes)
                     if allowed[0]:
                         print(f"proces {j} requested {curr_request}, granted")
+                        processes[j].add_resources(curr_request)
+                        total_held_resources += curr_request
                     else:
-                        print(f"{allowed[1]}")
+                        print(f"proces {j} requested {curr_request}, rejected")
 
 
     
