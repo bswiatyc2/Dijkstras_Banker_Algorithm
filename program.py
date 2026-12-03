@@ -33,7 +33,7 @@ def can_anyone_continue(give_proc, request, held_resources,list_of_proc):
         else:
             throteical_curr = temp_held_resources + proc[2]
             if throteical_curr > TOTAL_RESOURCES:
-                return (False, f"failed on process {proc[0]}\n asked for {proc[1]}, rejected")
+                return (False, f"requsted {proc[1]}, denied.")
             else:
                 temp_held_resources -= proc[1]
 
@@ -71,47 +71,29 @@ def main():
             # and as processes finish and relinquish resources.
             # ***** KEEP THIS COMMENT IN YOUR FINAL SUBMISSION *****
 
-            """
-            what i will build:
-                look at a proces one proces at a time 
-                    check:
-                    if number returned from curr_request < 0:
-                        then subtract from total_held_resources
-                    else:
-                        if number > 0:
-                            check if that number + total_held_resources > TOTAL_RESOURCES:
-                                 fail that request
-                        else: 
-                            check if will other proceses will pas with it 
-                                make function wich will check if  will pass
-                
-                how will i know if it will work for each proces besides for this on?
-                    create function
-                        function takes my list of proceses
 
-                            we then go over each proces finding out how much they still need storing them in a library
-                            then we loop over the liabrary ordering the amounts from least to grates 
+            # i cahnged it a bit while keeping dejenkers the only thing i cahnged is that instead of looping over each 
+            # posibility I sorted them first. this solves the same isuue because the only way a larger one could go through
+            # is if it has the space this slowlly adds the space and allows the program to run more effectivly. i saw this 
+            # pattern when looking at problums ad decided to implememt it.
 
-                            we then check the whole proces on  them orderd.....
-
-            """
         
             if curr_request < 0:
                 total_held_resources += curr_request
-                print(f"process {j} finished, returned {curr_request}")
+                print(f"Proc {j} finished, returned {curr_request*-1}")
             else:
                 throteical_curr = total_held_resources + curr_request
                 if throteical_curr > TOTAL_RESOURCES:
-                    print(f"process {j} requested, {curr_request} denied")
+                    print(f"Process {j} requested, {curr_request} denied")
                     
                 else:
                     allowed = can_anyone_continue(processes[j], curr_request, total_held_resources, processes)
                     if allowed[0]:
-                        print(f"proces {j} requested {curr_request}, granted")
+                        print(f"Process {j} requested {curr_request}, granted")
                         processes[j].add_resources(curr_request)
                         total_held_resources += curr_request
                     else:
-                        print(f"proces {j} requested {curr_request}, denied")
+                        print(f"Process {j} requested {curr_request}, denied")
                         
 
 
