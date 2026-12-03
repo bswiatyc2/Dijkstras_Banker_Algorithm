@@ -98,11 +98,12 @@ def main():
         
             if curr_request < 0:
                 total_held_resources += curr_request
-                print("process sucsesful")
+                print(f"process {j} finished, returned {curr_request}")
             else:
                 throteical_curr = total_held_resources + curr_request
                 if throteical_curr > TOTAL_RESOURCES:
-                    print(f"process {j} requested {curr_request}, denied")
+                    print(f"process {j} requested, {curr_request} denied")
+                    
                 else:
                     allowed = can_anyone_continue(processes[j], curr_request, total_held_resources, processes)
                     if allowed[0]:
@@ -110,7 +111,8 @@ def main():
                         processes[j].add_resources(curr_request)
                         total_held_resources += curr_request
                     else:
-                        print(f"proces {j} requested {curr_request}, rejected")
+                        print(f"proces {j} requested {curr_request}, denied")
+                        
 
 
     

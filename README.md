@@ -56,7 +56,55 @@ Requires Python 3. `proc.py` must be in the same folder.
 ## Sample Output
 
 ```
-[Paste a short sample of your own program's output here once it is running]
+proces 3 requested 8, granted
+
+***** STATUS *****
+Total Available: 5
+Process 0 holds: 8 , max: 11 , claim: 3
+Process 1 holds: 6 , max: 11 , claim: 5
+Process 2 holds: 0 , max: 13 , claim: 13
+Process 3 holds: 11 , max: 13 , claim: 2
+Process 4 holds: 0 , max: 12 , claim: 12
+Process 5 holds: 0 , max: 11 , claim: 11
+***** STATUS *****
+
+proces 4 requested 5, rejected
+
+***** STATUS *****
+Total Available: 5
+Process 0 holds: 8 , max: 11 , claim: 3
+Process 1 holds: 6 , max: 11 , claim: 5
+Process 2 holds: 0 , max: 13 , claim: 13
+Process 3 holds: 11 , max: 13 , claim: 2
+Process 4 holds: 0 , max: 12 , claim: 12
+Process 5 holds: 0 , max: 11 , claim: 11
+***** STATUS *****
+
+proces 5 requested 5, rejected
+
+***** STATUS *****
+Total Available: 5
+Process 0 holds: 8 , max: 11 , claim: 3
+Process 1 holds: 6 , max: 11 , claim: 5
+Process 2 holds: 0 , max: 13 , claim: 13
+Process 3 holds: 11 , max: 13 , claim: 2
+Process 4 holds: 0 , max: 12 , claim: 12
+Process 5 holds: 0 , max: 11 , claim: 11
+***** STATUS *****
+
+proces 1 requested 5, granted
+
+***** STATUS *****
+Total Available: 0
+Process 0 holds: 8 , max: 11 , claim: 3
+Process 1 holds: 11 , max: 11 , claim: 0
+Process 2 holds: 0 , max: 13 , claim: 13
+Process 3 holds: 11 , max: 13 , claim: 2
+Process 4 holds: 0 , max: 12 , claim: 12
+Process 5 holds: 0 , max: 11 , claim: 11
+***** STATUS *****
+
+process sucsesful
 ```
 
 ## Files
