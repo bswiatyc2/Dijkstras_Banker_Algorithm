@@ -11,29 +11,31 @@ def can_anyone_continue(give_proc, request, held_resources,list_of_proc):
     
     # find out how many resources each proces needs
     proc_left = []
-    temp_held_resources = held_resources
+    temp_held_resources = held_resources + request
 
     for proc in list_of_proc:
         if give_proc == proc:
             need = proc.get_max_resources() - (proc.get_held_resources()+request)
-            proc_left.append((proc, need))
+            held = proc.get_held_resources()+request
+            proc_left.append((proc, held, need))
         else:
             need = proc.get_max_resources() - proc.get_held_resources()
-            proc_left.append((proc, need))
+            held = proc.get_held_resources()
+            proc_left.append((proc, held, need))
     
     # note to self: lambda means tiny function whos result im handing to key
-    orderd_proc = sorted(proc_left, key=lambda item: item[1])
+    orderd_proc = sorted(proc_left, key=lambda item: item[2])
 
     for proc in orderd_proc:
 
-        if proc[1] == 0:
-            temp_held_resources -= proc[0].held_resources
+        if proc[2] == 0:
+            temp_held_resources -= proc[1]
         else:
-            throteical_curr = temp_held_resources + proc[1]
+            throteical_curr = temp_held_resources + proc[2]
             if throteical_curr > TOTAL_RESOURCES:
                 return (False, f"failed on process {proc[0]}\n asked for {proc[1]}, rejected")
             else:
-                temp_held_resources -= proc[0].held_resources
+                temp_held_resources -= proc[1]
 
     return((True,))
 
